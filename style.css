@@ -1,0 +1,219 @@
+/* Custom styles for Study Assistant */
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3d3d3d;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4d4d4d;
+}
+
+/* Checkbox and radio custom styling support */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  background-color: #22c55e;
+  border-color: #22c55e;
+}
+
+/* File input styling */
+input[type="file"] {
+  cursor: pointer;
+}
+
+/* Transition helpers */
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+/* Animation for loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Pulse animation for processing */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Drag and drop highlight */
+.dropzone-active {
+  border-color: #22c55e !important;
+  background-color: rgba(34, 197, 94, 0.05) !important;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(34, 197, 94, 0.3);
+  color: white;
+}
+
+/* Focus states */
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+
+/* Disabled state */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Results panel shadow */
+#results-panel {
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Share modal backdrop blur */
+#share-modal {
+  backdrop-filter: blur(4px);
+}
+
+/* Toast animation */
+#toast {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Prose styling for content */
+.prose-invert h1,
+.prose-invert h2,
+.prose-invert h3,
+.prose-invert h4 {
+  color: white;
+}
+
+.prose-invert p {
+  color: #d1d5db;
+}
+
+.prose-invert a {
+  color: #22c55e;
+}
+
+.prose-invert strong {
+  color: white;
+}
+
+/* Tab content transitions */
+.tab-content {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Page transitions */
+.page {
+  animation: pageIn 0.3s ease-in-out;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Hover effects for cards */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Results resize handle */
+#resize-handle {
+  transition: background-color 0.2s ease;
+}
+
+#resize-handle:hover {
+  background-color: #22c55e;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+  
+  #sidebar.open {
+    transform: translateX(0);
+  }
+  
+  #main-content {
+    margin-left: 0 !important;
+  }
+  
+  #results-panel {
+    width: 100% !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  #sidebar,
+  #results-panel,
+  #toast,
+  #share-modal {
+    display: none !important;
+  }
+  
+  #main-content {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+}
